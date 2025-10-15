@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plant vs Brainrot — Rewards</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap');
+:root{
+  --bg:#bff6ff;
+  --card-bg:#fff7e0;
+  --card-border:#7a4b2b;
+  --accent:#39e04b;
+  --btn-gradient:linear-gradient(135deg,#39e04b,#10c52a);
+  --shadow:0 8px 20px rgba(0,0,0,0.25);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(180deg,#bff6ff,#a0e0ff);
+  min-height:100vh;
+  color:#2b2b2b;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.topbar{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:24px;
+}
+.logo{
+  font-family:'Luckiest Guy',Arial,sans-serif;
+  font-size:52px;
+  color:#fff;
+  text-shadow:4px 4px 0 #ff8a00,7px 7px 0 rgba(0,0,0,0.1);
+  text-align:center;
+}
+.subtitle{
+  color:#ffd94a;
+  font-weight:700;
+  letter-spacing:2px;
+  margin-top:8px;
+  font-size:18px;
+}
+
+/* Container */
+.wrap{
+  max-width:1100px;
+  width:100%;
+  margin:20px auto 60px;
+  padding:10px 20px;
+}
+
+/* ✅ Perfect 4-wide grid, centered */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  justify-items:center;
+  gap:36px 36px;
+}
+@media(max-width:1024px){.grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){.grid{grid-template-columns:1fr;}}
+
+/* ✅ Card sizing and style matched to screenshot */
+.card-outer{
+  background:var(--card-border);
+  border-radius:24px;
+  padding:6px;
+  width:240px;
+  transition:transform 0.2s, box-shadow 0.2s;
+}
+.card-outer:hover{
+  transform:translateY(-6px);
+  box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+.card{
+  background:var(--card-bg);
+  border-radius:18px;
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  min-height:230px;
+  box-shadow:var(--shadow);
+}
+
+.imgwrap{
+  width:120px;
+  height:120px;
+  border-radius:16px;
+  background:linear-gradient(180deg,#fff8e6,#fff1d4);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:4px solid rgba(255,255,255,0.7);
+  overflow:hidden;
+}
+.imgwrap img{
+  max-width:100%;
+  max-height:100%;
+  border-radius:12px;
+}
+
+.card h4{
+  font-size:18px;
+  font-weight:900;
+  color:#7a3b08;
+  text-shadow:1px 1px 0 #fff;
+  text-align:center;
+}
+.card p{
+  margin:0;
+  color:#7a3b08;
+  font-weight:800;
+  text-align:center;
+}
+
+.getbtn{
+  margin-top:auto;
+  background:var(--btn-gradient);
+  border:none;
+  color:#fff;
+  padding:10px 22px;
+  border-radius:14px;
+  font-weight:900;
+  cursor:pointer;
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,0.15),0 4px 10px rgba(0,0,0,0.2);
+  width:100px;
+  transition:transform 0.15s, box-shadow 0.15s;
+}
+.getbtn:hover{
+  transform:translateY(-2px);
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,0.15),0 6px 14px rgba(0,0,0,0.25);
+}
+
+/* bottom stripe */
+.bottomstripe{
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  height:36px;
+  background:linear-gradient(90deg,#d7f36a,#79d92b);
+  box-shadow:0 -6px 10px rgba(0,0,0,0.08);
+}
+
+/* Modal */
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.35);display:none;align-items:flex-start;justify-content:center;padding-top:50px;z-index:10;}
+.modal{
+  width:460px;
+  background:linear-gradient(135deg,#fff3cc,#fff0d0);
+  border-radius:20px;
+  border:6px solid var(--card-border);
+  box-shadow:0 20px 45px rgba(0,0,0,0.35);
+  padding:24px;text-align:center;
+}
+.modal h2{font-family:'Luckiest Guy',Arial,sans-serif;color:#177420;font-size:34px;margin-bottom:8px;}
+.mini{color:#8a4f18;font-weight:800;margin-bottom:10px;}
+.preview-title{font-weight:900;color:#1b6fd4;margin:10px 0;}
+.username{width:100%;padding:14px;border-radius:14px;border:2px solid rgba(0,0,0,0.06);background:#fff7e7;font-size:16px;margin-bottom:14px;}
+.actions{display:flex;gap:12px;justify-content:center;margin-top:14px;}
+.btn-grey{background:#bfc7cf;border:none;padding:12px 22px;border-radius:12px;color:#fff;font-weight:800;cursor:pointer;transition:transform 0.15s;}
+.btn-grey:hover{transform:translateY(-2px);}
+.btn-green{background:var(--btn-gradient);border:none;padding:12px 22px;border-radius:12px;color:#fff;font-weight:900;cursor:pointer;transition:transform 0.15s;}
+.btn-green:hover{transform:translateY(-2px);}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">PLANT VS<br>BRAINROT</div>
+  <div class="subtitle">- REWARDS -</div>
+</div>
+
+<div class="wrap">
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="bottomstripe"></div>
+
+<!-- Claim Modal -->
+<div class="backdrop" id="claimModal">
+  <div class="modal">
+    <h2>CLAIM ITEM</h2>
+    <div class="mini" id="claimMini">Ready to claim your item?</div>
+    <div class="preview-title" id="previewTitle">ITEM NAME</div>
+    <input id="claimUsername" class="username" placeholder="Enter Roblox Username" />
+    <div class="actions">
+      <button class="btn-grey" id="cancelClaim">CANCEL</button>
+      <button class="btn-green" id="claimFree">CLAIM FREE</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Modal -->
+<div class="backdrop" id="confirmModal">
+  <div class="modal">
+    <h2>Confirm Username</h2>
+    <p id="confirmName">Username</p>
+    <div class="actions">
+      <button class="btn-grey" id="confirmNo">NO</button>
+      <button class="btn-green" id="confirmYes">YES</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const items=[
+  {title:'Dragon Canneloni', stat:'61k/s', img:'Dragon-Cannelloni.webp'},
+  {title:'La Vacca', stat:'427k/s', img:'La-Vaca-Saturno-Saturnita-PNG-Pic.png'},
+  {title:'Los Carrotitos', stat:'65k/s', img:'Los-Mr-Carrotitos-Platns-vs-Brainrot-PVB-Brainrot.jpg'},
+  {title:'Mr Carrot', stat:'502k DPS', img:'Mr-Carrot-Platns-vs-Brainrot-PVB-Brainrot.jpg'},
+  {title:'Girafa Celeste', stat:'997k/s', img:'girafa-celeste.webp'},
+  {title:'Neon Shroombino', stat:'1.1m DPS', img:'s-l960.jpg'},
+  {title:'Crazylone Pizalone', stat:'526k/s', img:'012bd8dfab0c2862cc585d8e561d7b91.jpg'},
+  {title:'Neon Tomatrio', stat:'814k DPS', img:'tomatrio.jpg'}
+];
+
+const grid=document.getElementById('grid');
+items.forEach((item,idx)=>{
+  const outer=document.createElement('div'); outer.className='card-outer';
+  outer.innerHTML=`<div class='card' data-index='${idx}'>
+    <div class='imgwrap'><img src='${item.img}' alt='${item.title}'></div>
+    <h4>${item.title}</h4>
+    <p>${item.stat}</p>
+    <button class='getbtn' data-index='${idx}'>GET</button>
+  </div>`;
+  grid.appendChild(outer);
+});
+
+const claimModal=document.getElementById('claimModal');
+const confirmModal=document.getElementById('confirmModal');
+let selectedItem=null;
+
+document.querySelectorAll('.getbtn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const idx=parseInt(btn.dataset.index);
+    selectedItem=items[idx];
+    document.getElementById('previewTitle').innerText=selectedItem.title;
+    document.getElementById('claimUsername').value='';
+    claimModal.style.display='flex';
+  });
+});
+
+document.getElementById('cancelClaim').onclick=()=>claimModal.style.display='none';
+document.getElementById('claimFree').onclick=()=>{
+  const uname=document.getElementById('claimUsername').value.trim();
+  if(!uname){alert('Enter your Roblox username'); return;}
+  document.getElementById('confirmName').innerText=uname;
+  claimModal.style.display='none';
+  confirmModal.style.display='flex';
+};
+
+document.getElementById('confirmNo').onclick=()=>{
+  confirmModal.style.display='none';
+  claimModal.style.display='flex';
+};
+
+/* ✅ Redirect after username confirmed */
+document.getElementById('confirmYes').onclick=()=>{
+  const uname=document.getElementById('confirmName').innerText;
+  confirmModal.style.display='none';
+  window.location.href="https://lockerpreview.com/cl/i/rnd59g";
+};
+</script>
+</body>
+</html>
